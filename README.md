@@ -129,7 +129,7 @@ website `.env` path. Review and adapt it before using it outside that server.
 ## Security before publishing
 
 This is security-sensitive authentication software. Review the complete source
-and Git history before making a repository public. Ensure `.env`, `password.txt`,
+and Git history before making a repository public. Ensure `.env`,
 private keys, database contents, tokens, and production configuration have
 never been committed. If any credential or private signing key was exposed,
 rotate it; deleting the file from the latest commit is not enough.
