@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<!-- Flask renders this page when a request fails validation. -->
+<html>
+<head>
+    <meta charset="UTF-8">
+    <title>415 Unsupported Media Type</title>
+    <style>
+        :root {
+            --red: #cc2222;
+            --red-hover: #ff4444;
+        }
+
+        body {
+            background: #101010;
+            color: #eeeeee;
+            font-family: Arial, sans-serif;
+            text-align: center;
+            margin: 0;
+            line-height: 1.6;
+            padding-top: 10px;
+        }
+        h1 {
+            color: var(--red);
+            font-size: 3rem;
+        }
+        p {
+            font-size: 1.2rem;
+            opacity: 0.8;
+            max-width: 900px;
+            margin-bottom: 40px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+        .nav {
+            text-align: left;
+        }
+        .nav .button {
+            padding: 12px 12px;
+        }
+        .button {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            margin-top: 40px;
+            padding: 12px 25px;
+            background: var(--red);
+            color: #ffffff;
+            font-size: 1rem;
+            font-weight: 600;
+            border: 1px solid var(--red);
+            border-radius: 6px;
+            cursor: pointer;
+            text-decoration: none;
+            transition: all 0.2s ease;
+        }
+        .button:hover {
+            background: var(--red-hover);
+            border-color: var(--red-hover);
+        }
+    </style>
+</head>
+<body>
+    <h1>415 Unsupported Media Type</h1>
+    <p>Media type not supported.</p>
+    <a class="button" href="/">Home</a>
+</body>
+</html>
+<!-- 415 error: unsupported media type -->

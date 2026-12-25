@@ -7,6 +7,7 @@
 # It is an integration service: browser routes create an authenticated session,
 # OAuth routes exchange that session for authorization codes and access tokens,
 # and internal applications verify account state through the shared-secret endpoint.
+from http.client import HTTPException
 import re
 # Regular expressions enforce username syntax and validate OAuth/email-related strings.
 
@@ -84,6 +85,36 @@ from joserfc.jwk import RSAKey
 # RSAKey loads the public OIDC verification key.
 from werkzeug.middleware.proxy_fix import ProxyFix
 # ProxyFix normalizes headers from the reverse proxy for host and scheme handling.
+
+
+class PaymentRequired(HTTPException):
+    code = 402
+    description = "Payment is required to access this resource."
+
+
+class VariantAlsoNegotiates(HTTPException):
+    code = 506
+    description = "The server encountered a content negotiation configuration error."
+
+
+class InsufficientStorage(HTTPException):
+    code = 507
+    description = "The server cannot store the representation needed to complete the request."
+
+
+class LoopDetected(HTTPException):
+    code = 508
+    description = "The server detected an infinite loop while processing the request."
+
+
+class NotExtended(HTTPException):
+    code = 510
+    description = "Further HTTP extensions are required to fulfill the request."
+
+
+class NetworkAuthenticationRequired(HTTPException):
+    code = 511
+    description = "Network authentication is required."
 
 
 # Create the Flask application and load all configuration from environment-backed
@@ -1295,40 +1326,108 @@ def database_health():
         return {"database": "unavailable"}, 503
 
 @app.errorhandler(400)
-def bad_request(error):
-    # HTTP handlers share consistent themed templates for framework and route errors.
-    return render_template("400.html"), 400
+def bad_request(_error):
+    return render_template("http-codes/400.html"), 400
+
 
 @app.errorhandler(401)
-def unauthorized(error):
-    return render_template("401.html"), 401
+def unauthorized(_error):
+    return render_template("http-codes/401.html"), 401
+
+
+@app.errorhandler(PaymentRequired)
+def payment_required(_error):
+    return render_template("http-codes/402.html"), 402
+
 
 @app.errorhandler(403)
-def forbidden(error):
-    return render_template("403.html"), 403
+def forbidden(_error):
+    return render_template("http-codes/403.html"), 403
+
 
 @app.errorhandler(404)
-def page_not_found(error):
-    return render_template("404.html"), 404
+def not_found(_error):
+    return render_template("http-codes/404.html"), 404
+
 
 @app.errorhandler(405)
-def method_not_allowed(error):
-    return render_template("405.html"), 405
+def method_not_allowed(_error):
+    return render_template("http-codes/405.html"), 405
 
-@app.errorhandler(408)
-def request_timeout(error):
-    return render_template("408.html"), 408
+
+@app.errorhandler(428)
+def precondition_required(_error):
+    return render_template("http-codes/428.html"), 428
 
 
 @app.errorhandler(429)
-def too_many_requests(error):
-    return render_template("429.html"), 429
+def too_many_requests(_error):
+    return render_template("http-codes/429.html"), 429
+
+
+@app.errorhandler(431)
+def request_header_fields_too_large(_error):
+    return render_template("http-codes/431.html"), 431
+
+
+@app.errorhandler(451)
+def unavailable_for_legal_reasons(_error):
+    return render_template("http-codes/451.html"), 451
 
 
 @app.errorhandler(500)
-def internal_server_error(error):
-    # Shared handler renders the themed server-error page consistently.
-    return render_template("500.html"), 500
+def internal_error(_error):
+    return render_template("http-codes/500.html"), 500
+
+
+@app.errorhandler(501)
+def not_implemented(_error):
+    return render_template("http-codes/501.html"), 501
+
+
+@app.errorhandler(502)
+def bad_gateway(_error):
+    return render_template("http-codes/502.html"), 502
+
+
+@app.errorhandler(503)
+def service_unavailable(_error):
+    return render_template("http-codes/503.html"), 503
+
+
+@app.errorhandler(504)
+def gateway_timeout(_error):
+    return render_template("http-codes/504.html"), 504
+
+
+@app.errorhandler(505)
+def http_version_not_supported(_error):
+    return render_template("http-codes/505.html"), 505
+
+
+@app.errorhandler(VariantAlsoNegotiates)
+def variant_also_negotiates(_error):
+    return render_template("http-codes/506.html"), 506
+
+
+@app.errorhandler(InsufficientStorage)
+def insufficient_storage(_error):
+    return render_template("http-codes/507.html"), 507
+
+
+@app.errorhandler(LoopDetected)
+def loop_detected(_error):
+    return render_template("http-codes/508.html"), 508
+
+
+@app.errorhandler(NotExtended)
+def not_extended(_error):
+    return render_template("http-codes/510.html"), 510
+
+
+@app.errorhandler(NetworkAuthenticationRequired)
+def network_authentication_required(_error):
+    return render_template("http-codes/511.html"), 511
 
 
 if __name__ == "__main__":
