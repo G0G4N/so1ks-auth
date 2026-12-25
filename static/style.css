@@ -1,0 +1,138 @@
+/* Shared navigation styles */
+@import url("nav.css");
+
+:root {
+    --red: #cc2222;
+    --red-hover: #ff4444;
+}
+
+/* Global page styling */
+body {
+    background: #101010;
+    color: #eeeeee;
+    font-family: Arial, sans-serif;
+    margin: 0;
+    line-height: 1.6;
+}
+
+/* Main page content */
+.content {
+    margin-top: 20px;
+    margin-left: 20px;
+    margin-right: 20px;
+}
+
+/* Headings */
+h1,
+h2,
+h3 {
+    color: var(--red);
+}
+
+/* Paragraphs */
+p {
+    max-width: 900px;
+}
+
+/* Links */
+a {
+    color: var(--red);
+    text-decoration: none;
+    transition: color 0.2s ease;
+}
+
+a:hover {
+    color: var(--red-hover);
+}
+
+/* Buttons */
+.button,
+button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    padding: 8px 20px;
+
+    background: var(--red);
+    color: #ffffff;
+
+    border: 1px solid var(--red);
+    border-radius: 6px;
+
+    cursor: pointer;
+    text-decoration: none;
+
+    font-family: inherit;
+    font-size: 1rem;
+    font-weight: 600;
+
+    transition: all 0.2s ease;
+}
+
+.button:hover,
+button:hover {
+    background: var(--red-hover);
+    border-color: var(--red-hover);
+}
+
+/* Content cards */
+.card {
+    background: #1b1b1b;
+    border: 1px solid #333333;
+    border-radius: 8px;
+    padding: 20px;
+    margin-bottom: 20px;
+    transition: all 0.2s ease;
+}
+
+.card h2,
+.card h3 {
+    margin-top: 0;
+}
+
+.card-link {
+    display: block;
+    color: inherit;
+    text-decoration: none;
+    cursor: pointer;
+}
+
+.card-link:hover .card {
+    border-color: var(--red);
+    transform: translateY(-2px);
+}
+/* Lists */
+ul {
+    padding-left: 20px;
+}
+
+li {
+    margin-bottom: 6px;
+}
+
+/* Footer */
+footer {
+    margin-top: 40px;
+    padding: 20px;
+    border-top: 1px solid #333333;
+    color: #999999;
+    text-align: center;
+}
+
+.logo {
+    width: 500px;
+    aspect-ratio: 563 / 311;
+
+    background-color: var(--red);
+
+    -webkit-mask: url("/static/images/so1ks.svg") no-repeat center;
+    -webkit-mask-size: contain;
+
+    mask: url("/static/images/so1ks.svg") no-repeat center;
+    mask-size: contain;
+
+    padding-top: 30px;
+    margin: 0 auto 20px auto;
+}
+/* Shared authentication styles: global colors, typography, buttons, and layout. */

@@ -1,0 +1,33 @@
+# Local configuration and credentials
+.env
+.env.*
+!.env.example
+!example.env
+password.txt
+
+# OIDC signing and verification keys are deployment-specific
+*.pem
+*.key
+
+# Python-generated files and virtual environments
+__pycache__/
+*.py[cod]
+*$py.class
+.venv/
+venv/
+env/
+
+# Local databases, logs, and test output
+instance/
+*.sqlite
+*.sqlite3
+*.db
+*.log
+.pytest_cache/
+.coverage
+htmlcov/
+.mypy_cache/
+.ruff_cache/
+
+# Local editor settings
+.vscode/

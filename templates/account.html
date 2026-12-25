@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>My Account | Account Services</title>
+    <link rel="stylesheet" href="/static/css/login.css">
+</head>
+
+<body>
+    <main class="login-page">
+        <section class="login-card" aria-labelledby="account-title">
+
+            <div class="logo" role="img" aria-label="SO1KS"></div>
+
+            <h1 id="account-title">My Account</h1>
+
+            <p class="login-description">
+                Welcome, {{ user.username }}!
+            </p>
+
+            <div class="form-group">
+                <label>Email address</label>
+                <p>{{ user.email }}</p>
+            </div>
+
+            <div class="form-group">
+                <label>Password</label>
+                {% if user.password_credential %}
+                <a class="account-button" href="/change-password">
+                    Change Password
+                </a>
+                {% else %}
+                <p>Discord account - password not set.</p>
+                {% endif %}
+            </div>
+
+            {% with messages = get_flashed_messages(with_categories=true) %}
+            {% if messages %}
+            <div class="form-group">
+                {% for category, message in messages %}
+                <p class="{{ category }}">{{ message }}</p>
+                {% endfor %}
+            </div>
+            {% endif %}
+            {% endwith %}
+
+            <div class="account-actions">
+                <div class="form-group">
+                    <label>Discord</label>
+                    {% if user.discord_account %}
+                    <p>Linked: {{ user.discord_account.username }}</p>
+                    {% endif %}
+                    <a class="discord-button" href="{{ url_for('discord_link') }}">
+                        <img src="{{ url_for('static', filename='images/discord.svg') }}" alt="" class="discord-icon"
+                            aria-hidden="true">
+                        {% if user.discord_account %}Relink Discord{% else %}Link with Discord{% endif %}
+                    </a>
+                    {% if discord_error %}
+                    <p class="login-message login-message-error" role="alert">{{ discord_error }}</p>
+                    {% endif %}
+                    {% if discord_success %}
+                    <p class="login-message login-message-success" role="status">{{ discord_success }}</p>
+                    {% endif %}
+                </div>
+
+                <form method="POST" action="/logout">
+                    <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+
+                    <button type="submit" class="login-submit">
+                        Log Out
+                    </button>
+                </form>
+            </div>
+
+        </section>
+    </main>
+</body>
+
+</html>
+<!-- Account page: presents verification, linked providers, and account settings. -->

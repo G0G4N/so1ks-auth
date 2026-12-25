@@ -1,0 +1,2 @@
+Single-database configuration for Flask.
+Database migration guide: use Alembic commands to create and apply schema changes.

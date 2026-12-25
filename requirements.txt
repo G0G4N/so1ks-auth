@@ -1,0 +1,11 @@
+flask
+gunicorn
+flask-sqlalchemy
+flask-migrate
+psycopg[binary]
+argon2-cffi
+Flask-WTF
+Flask-Limiter
+Authlib>=1.6,<2
+redis>=5,<7
+requests>=2.32,<3

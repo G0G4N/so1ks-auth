@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Create Account | Account Services</title>
+    <link rel="stylesheet" href="/static/css/login.css">
+</head>
+
+<body>
+    <main class="login-page">
+        <section class="login-card" aria-labelledby="register-title">
+
+            <div class="logo" role="img" aria-label="SO1KS"></div>
+
+            <h1 id="register-title">Create account</h1>
+            <p class="login-description">
+                Create your account to get started.
+            </p>
+
+            {% with messages = get_flashed_messages(with_categories=true) %}
+            {% for category, message in messages %}
+            <p class="login-message login-message-{{ category }}" role="alert">{{ message }}</p>
+            {% endfor %}
+            {% endwith %}
+
+            <form class="login-form" method="POST" action="/register">
+                <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+
+                <div class="form-group">
+                    <label for="username">Username</label>
+                    <input type="text" id="username" name="username" placeholder="Choose a username"
+                        value="{{ username | default('', true) }}" autocomplete="username" minlength="3" maxlength="30"
+                        pattern="[A-Za-z0-9_]+" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="email">Email address</label>
+                    <input type="email" id="email" name="email" placeholder="Enter your email"
+                        value="{{ email | default('', true) }}" autocomplete="email" maxlength="255" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="password">Password</label>
+                    <div class="password-wrapper">
+                        <input type="password" id="password" name="password" placeholder="Create a password"
+                            autocomplete="new-password" minlength="8" required>
+                        <button type="button" class="password-toggle" data-target="password" aria-label="Show password"
+                            aria-pressed="false">Show</button>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label for="confirm-password">Confirm password</label>
+                    <div class="password-wrapper">
+                        <input type="password" id="confirm-password" name="confirm_password"
+                            placeholder="Confirm your password" autocomplete="new-password" minlength="8" required>
+                        <button type="button" class="password-toggle" data-target="confirm-password"
+                            aria-label="Show password" aria-pressed="false">Show</button>
+                    </div>
+                </div>
+
+                <button type="submit" class="login-submit">
+                    Create Account
+                </button>
+            </form>
+
+            <div class="login-divider">
+                <span>OR SIGN UP WITH</span>
+            </div>
+
+            <a class="discord-button" href="{{ url_for('discord_login', source='register') }}">
+                <img src="/static/images/discord.svg" alt="" class="discord-icon" aria-hidden="true">
+                Sign up with Discord
+            </a>
+            {% if discord_error %}
+            <p class="login-message login-message-error" role="alert">{{ discord_error }}</p>
+            {% endif %}
+
+            <p class="register-prompt">
+                Already have an account?
+                <a href="/login">Sign In</a>
+            </p>
+
+            <p class="register-prompt">
+                <a href="{{ url_for('terms_of_service') }}">Terms of Service</a>
+            </p>
+            <p class="register-prompt">
+                <a href="{{ url_for('privacy_policy') }}">Privacy Policy</a>
+            </p>
+        </section>
+    </main>
+
+    <script>
+        document.querySelectorAll(".password-toggle").forEach(button => {
+            button.addEventListener("click", () => {
+                const input = document.getElementById(button.dataset.target);
+                const visible = input.type === "password";
+
+                input.type = visible ? "text" : "password";
+                button.textContent = visible ? "Hide" : "Show";
+                button.setAttribute("aria-pressed", String(visible));
+                button.setAttribute(
+                    "aria-label",
+                    visible ? "Hide password" : "Show password"
+                );
+            });
+        });
+    </script>
+</body>
+
+</html>
+<!-- Registration page: collects account details and starts local account creation. -->

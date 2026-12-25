@@ -1,0 +1,129 @@
+/* SO1KS theme colors */
+:root {
+    --red: #cc2222;
+    --red-hover: #ff4444;
+}
+
+body:has(.login-page) {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+}
+
+/* Center the login card beneath the navigation */
+.login-page {
+    flex: 1;
+    display: grid;
+    place-items: center;
+    padding: 24px;
+    box-sizing: border-box;
+    background: #101010;
+}
+
+/* Login card */
+.login-card {
+    width: min(420px, 100%);
+    box-sizing: border-box;
+    padding: 28px;
+
+    background: #1b1b1b;
+    border: 1px solid #333333;
+    border-radius: 8px;
+}
+
+/* Red accent */
+.login-accent {
+    width: 60px;
+    height: 4px;
+    background: var(--red);
+    border-radius: 4px;
+    margin-bottom: 20px;
+}
+
+/* Heading */
+.login-card h1 {
+    margin: 0 0 8px;
+    color: var(--red);
+}
+
+/* Description */
+.login-description {
+    margin: 0 0 24px;
+    color: #eeeeee;
+    line-height: 1.6;
+}
+
+/* Discord login button */
+.discord-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 100%;
+    box-sizing: border-box;
+    padding: 10px 20px;
+
+    background: var(--red);
+    color: #ffffff;
+
+    border: 1px solid var(--red);
+    border-radius: 6px;
+
+    font-family: inherit;
+    font-size: 1rem;
+    font-weight: 600;
+
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+/* Button hover */
+.discord-button:hover {
+    background: var(--red-hover);
+    border-color: var(--red-hover);
+}
+
+/* Keep prototype button visually enabled */
+.discord-button:disabled {
+    opacity: 1;
+    cursor: default;
+}
+
+.discord-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+
+    width: 100%;
+    padding: 10px 20px;
+
+    background: var(--red);
+    color: #ffffff;
+
+    border: 1px solid var(--red);
+    border-radius: 6px;
+
+    font-family: inherit;
+    font-size: 1rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.discord-icon {
+    width: 22px;
+    height: 22px;
+    object-fit: contain;
+}
+
+.discord-button:hover {
+    background: var(--red-hover);
+    border-color: var(--red-hover);
+}
+
+.discord-button:disabled {
+    opacity: 1;
+    cursor: default;
+}
+/* SO1KS login stylesheet: page-specific authentication presentation. */

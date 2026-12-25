@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Privacy Policy | SO1KS</title>
+    <link rel="stylesheet" href="/static/css/login.css">
+</head>
+
+<body>
+    <main class="login-page">
+        <section class="login-card terms-card" aria-labelledby="privacy-title">
+            <div class="logo" role="img" aria-label="SO1KS"></div>
+
+            <h1 id="privacy-title">Privacy Policy</h1>
+            <p class="login-description">
+                Effective date: December 21, 2026
+            </p>
+
+            <div class="terms-content">
+                <section>
+                    <h2>What information we collect</h2>
+                    <p>
+                        SO1KS Central Authentication stores the account information
+                        you provide, including your username and email address, as
+                        well as a securely hashed password. If you link Discord,
+                        we store the Discord user ID and associated Discord username.
+                    </p>
+                </section>
+
+                <section>
+                    <h2>Authentication and security data</h2>
+                    <p>
+                        To operate login and authorization flows, the service stores
+                        OAuth authorization codes and tokens in PostgreSQL and short-lived
+                        pending authorization requests in Redis. Browser sessions and
+                        OAuth security state are used to prevent unauthorized or
+                        cross-browser authentication requests.
+                    </p>
+                </section>
+
+                <section>
+                    <h2>How information is used</h2>
+                    <p>
+                        Information is used to authenticate users, maintain account
+                        sessions, link Discord accounts, authorize participating SO1KS
+                        applications, prevent abuse, and operate account-management
+                        features such as password changes and logout.
+                    </p>
+                </section>
+
+                <section>
+                    <h2>Discord information</h2>
+                    <p>
+                        Discord data is retrieved only after you authorize the SO1KS
+                        application. SO1KS requests Discord identity and email
+                        information for account sign-in and account linking. Discord
+                        does not control how SO1KS stores or uses information received
+                        through its API.
+                    </p>
+                </section>
+
+                <section>
+                    <h2>Service providers and infrastructure</h2>
+                    <p>
+                        Account and OAuth data is processed using SO1KS-hosted
+                        PostgreSQL and Redis infrastructure. This policy does not
+                        describe third-party websites or services that may collect
+                        information independently.
+                    </p>
+                </section>
+
+                <section>
+                    <h2>Cookies and sessions</h2>
+                    <p>
+                        SO1KS uses secure, HTTP-only browser session cookies for
+                        authentication and security state. Disabling cookies may
+                        prevent account login and OAuth authorization from working.
+                    </p>
+                </section>
+
+                <section>
+                    <h2>Retention</h2>
+                    <p>
+                        Pending OAuth requests expire automatically after five
+                        minutes. Authorization codes and tokens are retained while
+                        they remain valid or until deleted through account,
+                        authorization, or administrative processes. Account records
+                        remain until an account is deleted or otherwise removed.
+                    </p>
+                </section>
+
+                <section>
+                    <h2>Your choices</h2>
+                    <p>
+                        You may sign out, change your password, and link or relink
+                        Discord from My Account. Account deletion requests and
+                        data-access requests may be sent to the contact address below.
+                    </p>
+                </section>
+
+                <section>
+                    <h2>Security</h2>
+                    <p>
+                        Passwords are hashed rather than stored directly. OAuth state,
+                        browser binding, PKCE, CSRF protection, HTTPS, and account
+                        secret handling are used to reduce authentication risks.
+                        No system can guarantee complete security.
+                    </p>
+                </section>
+
+                <section>
+                    <h2>Policy changes</h2>
+                    <p>
+                        This policy may be updated as the service changes. The effective
+                        date above will be updated when material changes are made.
+                    </p>
+                </section>
+
+                <section>
+                    <h2>Contact</h2>
+                    <p>
+                        Privacy questions, access requests, and deletion requests may
+                        be sent to
+                        <a href="mailto:contact@so1ks.org">contact@so1ks.org</a>.
+                    </p>
+                </section>
+            </div>
+
+            <p class="terms-back">
+                <a href="/login">Back to sign in</a>
+            </p>
+        </section>
+    </main>
+</body>
+
+</html>
+<!-- Privacy page: describes account data handling and user privacy. -->

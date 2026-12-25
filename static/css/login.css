@@ -1,0 +1,526 @@
+
+/* =========================================
+   SO1KS Authentication - Login Page
+   ========================================= */
+
+:root {
+    --red: #cc2222;
+    --red-hover: #ff4444;
+}
+
+/* Global styling */
+* {
+    box-sizing: border-box;
+}
+
+html {
+    min-height: 100%;
+}
+
+body {
+    margin: 0;
+    background: #101010;
+    color: #eeeeee;
+    font-family: Arial, sans-serif;
+    line-height: 1.6;
+}
+
+/* Headings */
+h1,
+h2,
+h3 {
+    color: var(--red);
+}
+
+/* Links */
+a {
+    color: var(--red);
+    text-decoration: none;
+    transition: color 0.2s ease;
+}
+
+a:hover {
+    color: var(--red-hover);
+}
+
+/* =========================================
+   Login Page Layout
+   ========================================= */
+
+.login-page {
+    min-height: 100vh;
+    min-height: 100dvh;
+    width: 100%;
+
+    display: flex;
+    flex-direction: column;
+
+    padding: 24px 16px;
+    box-sizing: border-box;
+
+    background: #101010;
+}
+
+/* =========================================
+   Login Card
+   ========================================= */
+
+.login-card {
+    position: relative;
+    width: min(440px, 100%);
+    box-sizing: border-box;
+    padding: 28px;
+    margin: auto;
+
+    background: #1b1b1b;
+    border: 1px solid #333333;
+    border-radius: 8px;
+}
+
+/* Red accent */
+.login-accent {
+    width: 60px;
+    height: 4px;
+    margin-bottom: 20px;
+    background: var(--red);
+    border-radius: 4px;
+}
+
+/* Heading */
+.login-card h1 {
+    margin: 0 0 8px;
+    color: var(--red);
+}
+
+.terms-card {
+    width: min(760px, 100%);
+}
+
+.terms-content {
+    display: grid;
+    gap: 18px;
+}
+
+.terms-content section {
+    padding-bottom: 18px;
+    border-bottom: 1px solid #333333;
+}
+
+.terms-content section:last-child {
+    padding-bottom: 0;
+    border-bottom: none;
+}
+
+.terms-content h2 {
+    margin: 0 0 6px;
+    color: #eeeeee;
+    font-size: 1.05rem;
+}
+
+.terms-content p,
+.terms-content ul {
+    margin: 0;
+    color: #cccccc;
+}
+
+.terms-content ul {
+    padding-left: 22px;
+}
+
+.terms-back {
+    margin: 24px 0 0;
+    text-align: center;
+}
+
+/* Description */
+.login-description {
+    margin: 0 0 24px;
+    color: #eeeeee;
+    line-height: 1.6;
+}
+
+/* =========================================
+   Login Form
+   ========================================= */
+
+.login-form {
+    display: grid;
+    gap: 18px;
+}
+
+.form-group {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.form-group label {
+    color: #eeeeee;
+    font-size: 0.9rem;
+    font-weight: 600;
+}
+
+/* Username, email, and password inputs */
+.login-form input[type="text"],
+.login-form input[type="password"],
+.login-form input[type="email"] {
+    width: 100%;
+    padding: 12px;
+
+    background: #111111;
+    color: #eeeeee;
+    border: 1px solid #555555;
+    border-radius: 6px;
+
+    font-family: inherit;
+    font-size: 0.95rem;
+    transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.login-form input::placeholder {
+    color: #888888;
+}
+
+.login-form input:focus {
+    outline: none;
+    border-color: var(--red);
+    box-shadow: 0 0 0 2px rgba(204, 34, 34, 0.15);
+}
+
+/* =========================================
+   Password Visibility Toggle
+   ========================================= */
+
+.password-wrapper {
+    position: relative;
+}
+
+.password-wrapper input {
+    padding-right: 65px !important;
+}
+
+.password-toggle {
+    position: absolute;
+    right: 10px;
+    top: 50%;
+    transform: translateY(-50%);
+
+    padding: 5px;
+    background: transparent;
+    border: none;
+    color: #bbbbbb;
+
+    font-family: inherit;
+    font-size: 0.85rem;
+    cursor: pointer;
+    transition: color 0.2s ease;
+}
+
+.password-toggle:hover {
+    color: var(--red-hover);
+}
+
+.password-toggle:focus-visible {
+    outline: 2px solid var(--red-hover);
+    outline-offset: 2px;
+    border-radius: 4px;
+}
+
+/* =========================================
+   Remember Me / Forgot Password
+   ========================================= */
+
+.login-options {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 12px;
+    font-size: 0.85rem;
+}
+
+.remember-me {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+
+    color: #dddddd;
+    cursor: pointer;
+}
+
+.remember-me input[type="checkbox"] {
+    width: 16px;
+    height: 16px;
+    margin: 0;
+    accent-color: var(--red);
+    cursor: pointer;
+}
+
+.forgot-password,
+.register-prompt a {
+    color: var(--red-hover);
+    text-decoration: none;
+}
+
+a.forgot-password:hover,
+.register-prompt a:hover {
+    text-decoration: underline;
+}
+
+/* =========================================
+   Sign In Button
+   ========================================= */
+
+.login-submit {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 100%;
+    padding: 12px 20px;
+
+    background: var(--red);
+    color: #ffffff;
+    border: 1px solid var(--red);
+    border-radius: 6px;
+
+    font-family: inherit;
+    font-size: 1rem;
+    font-weight: 600;
+    transition: background 0.2s ease, border-color 0.2s ease;
+}
+
+.login-submit:not(:disabled) {
+    cursor: pointer;
+}
+
+.login-submit:not(:disabled):hover {
+    background: var(--red-hover);
+    border-color: var(--red-hover);
+}
+
+.login-submit:disabled {
+    opacity: 1;
+    cursor: default;
+}
+
+/* =========================================
+   Account Action Button
+   ========================================= */
+
+.account-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 100%;
+    padding: 12px 20px;
+
+    background: var(--red);
+    color: #ffffff;
+    border: 1px solid var(--red);
+    border-radius: 6px;
+
+    font-family: inherit;
+    font-size: 1rem;
+    font-weight: 600;
+    line-height: 1.2;
+    text-decoration: none;
+    cursor: pointer;
+    transition: background 0.2s ease, border-color 0.2s ease;
+}
+
+.account-button:hover {
+    background: var(--red-hover);
+    border-color: var(--red-hover);
+    color: #ffffff;
+}
+
+.account-button:focus-visible {
+    outline: 2px solid var(--red-hover);
+    outline-offset: 3px;
+}
+
+.account-actions {
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+    margin-top: 18px;
+}
+
+.account-actions form {
+    margin: 0;
+}
+
+/* =========================================
+   Login Divider
+   ========================================= */
+
+.login-divider {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    margin: 26px 0;
+
+    color: #999999;
+    font-size: 0.75rem;
+    text-align: center;
+    letter-spacing: 0.5px;
+}
+
+.login-divider::before,
+.login-divider::after {
+    content: "";
+    flex: 1;
+    height: 1px;
+    background: #444444;
+}
+
+.login-divider span {
+    flex-shrink: 0;
+}
+
+/* =========================================
+   Discord Login Button
+   ========================================= */
+
+.discord-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+
+    width: 100%;
+    padding: 12px 20px;
+
+    background: var(--red);
+    color: #ffffff;
+    border: 1px solid var(--red);
+    border-radius: 6px;
+
+    font-family: inherit;
+    font-size: 1rem;
+    font-weight: 600;
+    transition: background 0.2s ease, border-color 0.2s ease;
+}
+
+.discord-button,
+.discord-button:hover,
+.discord-button:focus,
+.discord-button:active {
+    color: #ffffff;
+    text-decoration: none;
+}
+
+.discord-button:not(:disabled) {
+    cursor: pointer;
+}
+
+.discord-button:not(:disabled):hover {
+    background: var(--red-hover);
+    border-color: var(--red-hover);
+}
+
+.discord-button:disabled {
+    opacity: 1;
+    cursor: default;
+}
+
+.discord-icon {
+    width: 22px;
+    height: 22px;
+    object-fit: contain;
+}
+
+/* =========================================
+   Registration & Preview Notice
+   ========================================= */
+
+.register-prompt {
+    margin: 24px 0 0;
+    color: #cccccc;
+    font-size: 0.9rem;
+    text-align: center;
+}
+
+.login-preview-note {
+    margin: 20px 0 0;
+    color: #888888;
+    font-size: 0.75rem;
+    text-align: center;
+}
+
+/* =========================================
+   Future Error Messages
+   ========================================= */
+
+.login-error {
+    margin: 0 0 16px;
+    color: #ff8a8a;
+    font-size: 0.9rem;
+}
+
+.login-message {
+    margin: 0 0 18px;
+    padding: 12px 14px;
+    border: 1px solid #555;
+    border-radius: 6px;
+    font-size: 0.9rem;
+}
+
+.login-message-error {
+    color: #ffaaaa;
+    background: #301818;
+    border-color: #813333;
+}
+
+.login-message-success {
+    color: #b8f0c8;
+    background: #173021;
+    border-color: #386b48;
+}
+
+/* =========================================
+   Optional SO1KS Logo
+   ========================================= */
+
+.logo {
+    width: min(75px, 100%);
+    aspect-ratio: 563 / 311;
+    background-color: var(--red);
+
+    -webkit-mask: url("/static/images/so1ks.svg") no-repeat center;
+    -webkit-mask-size: contain;
+
+    mask: url("/static/images/so1ks.svg") no-repeat center;
+    mask-size: contain;
+
+    margin: 0 0 20px;
+}
+
+/* =========================================
+   Mobile Layout
+   ========================================= */
+
+@media (max-width: 480px) {
+    .login-page {
+        padding: 0 16px;
+    }
+
+    .login-card {
+        padding: 24px 20px;
+    }
+
+    .login-options {
+        gap: 14px;
+    }
+
+    .login-card h1 {
+        font-size: 1.6rem;
+    }
+
+    .login-description {
+        font-size: 0.9rem;
+    }
+}
+/* Authentication-page styles: login/register cards and form controls. */
